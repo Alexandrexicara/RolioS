@@ -1,0 +1,22 @@
+#!/bin/busybox sh
+
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+mount -t proc proc /proc 2>/dev/null || true
+mount -t sysfs sysfs /sys 2>/dev/null || true
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || {
+    mkdir -p /dev/pts
+    mount -t devpts devpts /dev/pts 2>/dev/null || true
+}
+
+clear 2>/dev/null || true
+echo "RollOS experimental initramfs"
+echo "Perfil: motorola-hawaiip / Moto G22"
+echo "Modo: recuperação e diagnóstico; nenhuma partição será gravada."
+echo
+
+if [ -x /bin/busybox ]; then
+    /bin/busybox --install -s /bin 2>/dev/null || true
+fi
+
+exec /bin/sh
