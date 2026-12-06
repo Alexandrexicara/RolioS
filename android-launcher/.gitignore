@@ -1,0 +1,9 @@
+# Gradle
+.gradle/
+
+# Android build outputs
+build/
+app/build/
+
+# Local SDK path
+local.properties

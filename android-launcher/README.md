@@ -13,6 +13,28 @@ Este módulo é a base nativa para que o RollOS funcione como tela inicial real 
 ## Instalação e teste
 Abra a pasta android-launcher no Android Studio, sincronize o Gradle, gere o APK de debug, instale em um aparelho Android e selecione RollOS como aplicativo de tela inicial padrão.
 
+### Compilação pela linha de comando
+
+O projeto inclui o Gradle Wrapper, portanto não é necessário instalar o Gradle manualmente. É necessário ter o Java/JDK 17 e o Android SDK com a plataforma Android 35. Na pasta `android-launcher`, execute:
+
+```bash
+./gradlew assembleDebug
+```
+
+No Windows PowerShell:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+O arquivo gerado fica em `app/build/outputs/apk/debug/app-debug.apk`. Para instalar com um aparelho conectado e com a depuração USB autorizada:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Também existe o workflow `Android APK` no GitHub Actions. Ele compila o APK e publica `rollos-debug-apk` como artefato para download, quando o Actions da conta estiver desbloqueado.
+
 ## Limitações
 - O código-fonte Android ainda precisa ser compilado, instalado e testado em aparelho físico.
 - Só aparecem aplicativos que oferecem uma atividade de inicialização. Componentes sem ícone de launcher não aparecem como aplicativos.
