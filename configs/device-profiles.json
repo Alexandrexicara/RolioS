@@ -1,0 +1,28 @@
+{
+  "profiles": [
+    {
+      "id": "motorola-hawaiip",
+      "manufacturer": "Motorola",
+      "product": "moto g22",
+      "codename": "hawaiip",
+      "known_model_variants": [
+        "XT2231-1",
+        "XT2231-2",
+        "XT2231-3",
+        "XT2231-4",
+        "XT2231-5"
+      ],
+      "android_reference": "12",
+      "soc": "MediaTek Helio G37 / MT6765H",
+      "architecture": "arm64",
+      "kernel_source": {
+        "repository": "https://github.com/MotorolaMobilityLLC/kernel-mtk",
+        "branch": "android-12-release-STAS32.79-77-28-63-9",
+        "status": "source-available-not-yet-built-for-rollos"
+      },
+      "image": null,
+      "partitions": null,
+      "status": "research-only-variant-and-hardware-validation-required"
+    }
+  ]
+}

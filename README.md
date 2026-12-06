@@ -42,6 +42,8 @@ Esta versão não possui uma imagem Linux universal para substituir o Android em
 
 Também foi preparada a estrutura inicial do futuro RollOS instalável pelo computador: `os/`, `configs/` e `scripts/`. O instalador USB começa em modo diagnóstico e recusa imagens universais ou perfis sem kernel, device tree, rootfs, firmware e mapa de partições testados. Consulte [Instalação USB](docs/USB_INSTALLER.md) e [estrutura do sistema](os/README.md). Isso evita apresentar uma imagem simulada como sistema funcional ou gravar um celular sem recuperação.
 
+O primeiro perfil pesquisado é o [Motorola Moto G22 hawaiip](docs/hardware-moto-g22.md). A fonte de kernel Android foi identificada, mas o perfil permanece em pesquisa até que kernel, device tree, rootfs, firmware e boot sejam compilados e testados no modelo exato.
+
 ## Executar o protótipo desktop
 
 No Windows, com Python 3.10 ou superior:
