@@ -7,7 +7,8 @@ android {
     compileSdk = 35
     defaultConfig {
         applicationId = "com.rollos.launcher"
-        minSdk = 26
+        // APIs usadas pelo launcher estão disponíveis a partir do Android 6.0.
+        minSdk = 23
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"

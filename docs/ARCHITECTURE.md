@@ -28,4 +28,10 @@ A variável secreta `NVIDIA_API_KEY` ainda precisa ser cadastrada no Netlify par
 
 ## Arquitetura móvel pretendida
 
-O sistema móvel futuro precisará de kernel e boot compatíveis com um aparelho ARM específico, drivers de tela/toque, modem, áudio, câmera, sensores e mecanismo físico de expansão. Nada disso é fornecido pelo protótipo web atual.
+### Camada universal: Roll iOS Android
+
+O `android-launcher` é a camada compatível com diferentes Androids. Ele usa APIs públicas do Android para descobrir aplicativos, mostrar ícones, abrir atividades e funcionar como tela inicial padrão. Não depende de um modelo específico e não grava partições nem substitui o kernel do aparelho. O limite mínimo atual é Android API 23; a matriz real de fabricantes ainda precisa de testes físicos.
+
+### Camada de sistema operacional
+
+Uma substituição completa do Android não pode ser uma única imagem universal. Ela precisaria de kernel e boot compatíveis com cada família de hardware, drivers de tela/toque, modem, áudio, câmera, sensores, GPU, firmware e partições. Essa camada permanece separada do launcher e não deve ser declarada compatível sem um aparelho de referência e testes de inicialização/recuperação.

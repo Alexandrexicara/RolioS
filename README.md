@@ -9,6 +9,7 @@ A interface está publicada em https://rollios.netlify.app/. A área de IA foi a
 ## Estado atual
 
 - A branch `main` contém a prévia web e o protótipo desktop em Python/PySide6.
+- A pasta `android-launcher` contém o Roll iOS, um launcher Android de uso geral com aparência inspirada no iOS, destinado a diferentes fabricantes e modelos.
 - O protótipo inclui Roll Core, simulação de expansão, consulta local de armazenamento, catálogo conceitual e Roll Cloud experimental.
 - O Jarvis usa por padrão o modelo `nvidia/nemotron-3.5-bolt-e4b` pela API NVIDIA NIM.
 - A chave NVIDIA é lida somente no backend Netlify pela variável secreta `NVIDIA_API_KEY`; nunca deve ser colocada no navegador ou no Git.
@@ -29,9 +30,13 @@ Depois de cadastrar ou alterar a chave, publique um novo deploy. A função `/.n
 
 O cartão Roll Cloud permite informar uma chave pessoal da Neon em tempo de execução, listar organizações autorizadas, criar um projeto PostgreSQL, preparar tabelas iniciais, criar um bucket privado e guardar a URI do banco no cofre de credenciais do sistema operacional. A chave da API não é gravada pelo RollOS. Este fluxo ainda não é OAuth integrado. Upload/download de vídeos e fotos, URLs assinadas, quotas e backend móvel de produção ainda não estão concluídos.
 
-## O que ainda não funciona como sistema operacional
+## Roll iOS em diferentes Androids
 
-Esta versão não é instalável em celular. Ainda não possui imagem de instalação móvel, boot próprio, drivers, integração com painel flexível, modem, GPU, sensores ou motores. O catálogo não instala aplicativos. A prévia web e o protótipo desktop não equivalem a um sistema operacional móvel completo.
+O objetivo universal do projeto é instalar o Roll iOS como aplicativo de tela inicial no Android existente. Ele pode ser compilado como APK e selecionado como launcher padrão em aparelhos compatíveis, sem substituir o Android, o kernel, o bootloader ou as partições do fabricante. A compatibilidade mínima do módulo Android é API 23 (Android 6.0), mas testes físicos em cada fabricante e versão ainda são necessários. Consulte [Roll iOS para Androids variados](docs/UNIVERSAL_ANDROID.md).
+
+## O que ainda não funciona como sistema operacional substituto
+
+Esta versão não possui uma imagem Linux universal para substituir o Android em qualquer aparelho. Um sistema operacional substituto exigiria kernel, boot, device tree, firmware e drivers por família de hardware. O catálogo não instala aplicativos. A prévia web, o protótipo desktop e o launcher Android não equivalem a um sistema operacional móvel completo.
 
 ## Executar o protótipo desktop
 
