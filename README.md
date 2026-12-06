@@ -38,6 +38,10 @@ O objetivo universal do projeto é instalar o Roll iOS como aplicativo de tela i
 
 Esta versão não possui uma imagem Linux universal para substituir o Android em qualquer aparelho. Um sistema operacional substituto exigiria kernel, boot, device tree, firmware e drivers por família de hardware. O catálogo não instala aplicativos. A prévia web, o protótipo desktop e o launcher Android não equivalem a um sistema operacional móvel completo.
 
+## Estrutura do sistema Linux e instalação USB
+
+Também foi preparada a estrutura inicial do futuro RollOS instalável pelo computador: `os/`, `configs/` e `scripts/`. O instalador USB começa em modo diagnóstico e recusa imagens universais ou perfis sem kernel, device tree, rootfs, firmware e mapa de partições testados. Consulte [Instalação USB](docs/USB_INSTALLER.md) e [estrutura do sistema](os/README.md). Isso evita apresentar uma imagem simulada como sistema funcional ou gravar um celular sem recuperação.
+
 ## Executar o protótipo desktop
 
 No Windows, com Python 3.10 ou superior:

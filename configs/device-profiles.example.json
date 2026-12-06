@@ -1,0 +1,15 @@
+{
+  "profiles": [
+    {
+      "id": "example-device",
+      "manufacturer": "REPLACE_ME",
+      "model": "REPLACE_ME",
+      "codename": "REPLACE_ME",
+      "architecture": "arm64-v8a",
+      "image": "",
+      "bootloader": "",
+      "partitions": [],
+      "status": "unsupported-until-kernel-and-drivers-are-tested"
+    }
+  ]
+}

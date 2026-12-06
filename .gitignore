@@ -4,3 +4,10 @@ __pycache__/
 .env
 .pytest_cache/
 .DS_Store
+
+# Generated OS images and firmware artifacts
+*.img
+*.img.xz
+*.img.gz
+*.zip
+out/
