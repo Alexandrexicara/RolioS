@@ -10,6 +10,7 @@ O instalador final deverá rodar no computador, detectar o telefone no modo boot
 - Manifesto de perfis em `configs/device-profiles.example.json`.
 - Verificador de build em `scripts/build-rollos.sh`.
 - Instalador USB em modo diagnóstico em `scripts/install-usb.sh`.
+- Inspetor somente leitura em `scripts/inspect-moto-g22-device.sh`, para coletar identidade ADB/fastboot sem reiniciar, desbloquear ou gravar.
 - Bloqueio explícito contra perfil `universal` e imagens genéricas.
 
 ## O que ainda impede uma instalação real
@@ -49,3 +50,13 @@ build profile -> valida imagem -> backup/recuperação -> bootloader manual
 ```
 
 O script atual permanece bloqueado na etapa de gravação até que exista um mapeamento de partições revisado para um perfil real.
+
+## Diagnóstico do Moto G22
+
+Com o telefone já conectado e autorizado em ADB ou colocado manualmente em fastboot, o relatório pode ser coletado com:
+
+```bash
+./scripts/inspect-moto-g22-device.sh
+```
+
+O resultado fica em `build/motorola-hawaiip/device-report.txt` e inclui propriedades do produto, codinome, slot e variáveis de leitura do bootloader quando o aparelho as fornece. O script não executa `adb reboot`, `fastboot flashing unlock`, `erase`, `flash` ou qualquer outra operação de escrita. A saída precisa ser conferida contra a variante real `XT2231-*` antes de qualquer trabalho específico de imagem.
