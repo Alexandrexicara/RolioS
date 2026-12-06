@@ -44,7 +44,7 @@ Também foi preparada a estrutura inicial do futuro RollOS instalável pelo comp
 
 O primeiro perfil pesquisado é o [Motorola Moto G22 hawaiip](docs/hardware-moto-g22.md). A fonte de kernel Android foi identificada, mas o perfil permanece em pesquisa até que kernel, device tree, rootfs, firmware e boot sejam compilados e testados no modelo exato.
 
-O download reproduzível da fonte está em `scripts/fetch-moto-g22-kernel.sh`; o procedimento e o commit fixado estão descritos em [Build do kernel do Moto G22](docs/KERNEL_BUILD_MOTO_G22.md).
+O download reproduzível da fonte está em `scripts/fetch-moto-g22-kernel.sh`, e o build usa `scripts/build-moto-g22-kernel.sh`; o procedimento e o commit fixado estão descritos em [Build do kernel do Moto G22](docs/KERNEL_BUILD_MOTO_G22.md).
 
 ## Executar o protótipo desktop
 

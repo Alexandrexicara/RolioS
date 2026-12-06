@@ -17,6 +17,8 @@ A instrução publicada pela Motorola usa um host Linux x86, o GCC AArch64 Andro
 
 O ambiente atual do Manus é ARM64. O AAPT2 e alguns binários Android baixados para ele são x86_64, então o build precisa ser executado em um host compatível ou com uma camada de emulação/toolchain adequada. Não trate uma falha de arquitetura do host como falha do kernel.
 
+O script `scripts/build-moto-g22-kernel.sh` automatiza o fluxo abaixo e exige explicitamente os binários antigos esperados pela Motorola. Ele não aceita silenciosamente Clang moderno como substituto.
+
 ## Reprodução da compilação Android de referência
 
 Depois de baixar a fonte e os toolchains indicados pela instrução oficial, o fluxo de referência é equivalente a:
@@ -35,6 +37,10 @@ export LD="$HOME/src/toolchains/clang-r383902/bin/ld.lld"
 make -C "$KERNEL_SRC" O="$OUT" ARCH=arm64 CC="$CC" LD="$LD" p410ae_defconfig
 make -C "$KERNEL_SRC" O="$OUT" ARCH=arm64 CC="$CC" LD="$LD" CROSS_COMPILE="$CROSS_COMPILE" -j"$(nproc)"
 ```
+
+## Resultado do teste neste ambiente
+
+Foi possível baixar a fonte, gerar o `p410ae_defconfig` e compilar centenas de megabytes de objetos usando Clang 18, GCC AArch64 13 e LLD 18. O build não terminou: o código antigo do driver GPU MediaTek apresenta incompatibilidades de tipos com essa toolchain e alguns avisos de código antigo viram erros. Isso confirma que a fonte existe e inicia o build, mas não autoriza produzir uma imagem instalável. O caminho correto é repetir com GCC AArch64 4.9 e `clang-r383902` em um host Linux x86, como prescrito pela instrução da Motorola, antes de adaptar qualquer driver.
 
 Esse fluxo gera um kernel Android de referência. Ainda não gera `boot.img` do RollOS, porque faltam rootfs, init, device tree/DTBO final, firmware, AVB/vbmeta, mapeamento de partições e testes no aparelho.
 
